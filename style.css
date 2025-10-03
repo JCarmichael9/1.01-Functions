@@ -41,12 +41,36 @@ main {
 }
 #btnGreet:hover { background-color: #9a3412; }
 
-#btnAvg {
-  background-color: #15803d;
-  border-color: #166534;
+
+#btnText {
+  background-color: #d97706;
+  border-color: #b45309;
   color: #fff;
 }
-#btnAvg:hover { background-color: #166534; }
+#btnText:hover { background-color: #b45309; }
+
+#btnBackground {
+  background-color: #78350f;
+  border-color: #451a03;
+  color: #fff;
+}
+#btnBackground:hover { background-color: #451a03; }
+
+#btnClear {
+  background-color: #dc2626;
+  border-color: #991b1b;
+  color: #fff;
+}
+#btnClear:hover { background-color: #991b1b; }
+
+
+#btnDouble {
+  background-color: #b45309;
+  border-color: #9a3412;
+  color: #fff;
+}
+#btnDouble:hover { background-color: #9a3412; }
+
 
 #btnTime {
   background-color: #d97706;
@@ -62,9 +86,9 @@ main {
 }
 #btnRandom:hover { background-color: #451a03; }
 
-#btnClear {
+#btnTitle {
   background-color: #dc2626;
   border-color: #991b1b;
   color: #fff;
 }
-#btnClear:hover { background-color: #991b1b; }
+#btnTitle:hover { background-color: #991b1b; }

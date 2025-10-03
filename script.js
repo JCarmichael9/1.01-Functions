@@ -1,5 +1,5 @@
 // Helper function: writes any HTML into the #out div
-function render (html) {
+function render(html) {
   document.getElementById('out').innerHTML = html
 }
 
@@ -10,7 +10,13 @@ function render (html) {
   - If they type something, display "Hello, NAME!"
   - If they cancel or leave blank, show a friendly message
 */
-function greet () {
+function greet() {
+  const name = prompt("what is your name")
+  if (!name.trim()) {
+    render('<h1> do you not have a name</h1>')
+    return
+  }
+  render(`hello ${name}`)
   // TODO: Write your code here
 }
 
@@ -22,7 +28,7 @@ function greet () {
   - Calculate the average
   - Display the average AND the list of numbers
 */
-function averageNumbers () {
+function averageNumbers() {
   // TODO: Write your code here
 }
 
@@ -33,7 +39,16 @@ function averageNumbers () {
   - Decide whether it's morning, afternoon, or evening
   - Display a message like "Good morning!" 
 */
-function timeOfDay () {
+function timeOfDay() {
+  const h = new Date().getHours()
+  let msg = ''
+  if (h < 12) 
+    { msg = 'gud morning twin' }
+  else if (h < 18) 
+    { msg = 'gud afternoon twin' }
+  else 
+    { msg = 'gud evening twin' }
+  render(`<p>${msg}</p>`)
   // TODO: Write your code here
 }
 
@@ -45,7 +60,22 @@ function timeOfDay () {
   - Display the result
   - Handle invalid input (like blanks or min >= max)
 */
-function randomBetween () {
+function randomBetween() {
+  const minNum = parseInt(prompt('pick min #'))
+  const maxNum = parseInt(prompt('pick max #'))
+
+  if(isNaN(minNum) || isNaN(maxNum)) {
+    render('use a # bro')
+    return
+  }
+
+  if (minNum >= maxNum) {
+    render('make it right bruh')
+    return
+  }
+
+  const rndmNum = Math.floor(Math.random() * (maxNum - minNum +1) + minNum)
+  render(rndmNum)
   // TODO: Write your code here
 }
 
@@ -55,13 +85,14 @@ function randomBetween () {
   - Clear whatever is inside #out
   - Replace it with a placeholder message like "Output cleared."
 */
-function clearOutput () {
+function clearOutput() {
+  const msg = ''
+  render(msg)
   // TODO: Write your code here
 }
 
 // ---- Event listeners for the demo buttons ----
 document.getElementById('btnGreet').addEventListener('click', greet)
-document.getElementById('btnAvg').addEventListener('click', averageNumbers)
 document.getElementById('btnTime').addEventListener('click', timeOfDay)
 document.getElementById('btnRandom').addEventListener('click', randomBetween)
 document.getElementById('btnClear').addEventListener('click', clearOutput)
